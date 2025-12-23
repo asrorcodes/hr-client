@@ -1,182 +1,335 @@
-[
-  {
-    "id": 1,
-    "question": "React nima?",
-    "options": ["UI kutubxonasi", "Ma'lumotlar bazasi", "Operatsion tizim", "Brauzer"],
-    "answer": "A"
-  },
-  {
-    "id": 2,
-    "question": "Tailwind CSS nima?",
-    "options": ["Utility-first CSS framework", "JavaScript runtime", "Grafik editor", "Server"],
-    "answer": "A"
-  },
-  {
-    "id": 3,
-    "question": "useState nima uchun ishlatiladi?",
-    "options": ["Holatni saqlash", "Marshrutlash", "API chaqirish", "Formani tekshirish"],
-    "answer": "A"
-  },
-  {
-    "id": 4,
-    "question": "React Router vazifasi?",
-    "options": ["Sahifalar orasida navigatsiya", "Rasmlarni siqish", "CSS yozish", "Build qilish"],
-    "answer": "A"
-  },
-  {
-    "id": 5,
-    "question": "JSX nima?",
-    "options": ["JavaScript sintaksisi ichida HTML", "CSS file", "JSON turi", "CLI tool"],
-    "answer": "A"
-  },
-  {
-    "id": 6,
-    "question": "Component nima?",
-    "options": ["Qayta ishlatiladigan UI bo'lagi", "DB jadvali", "Server funksiyasi", "CSS class"],
-    "answer": "A"
-  },
-  {
-    "id": 7,
-    "question": "Props nima?",
-    "options": ["Komponentga uzatiladigan qiymatlar", "Global state", "Browser cache", "API endpoint"],
-    "answer": "A"
-  },
-  {
-    "id": 8,
-    "question": "State qachon ishlatiladi?",
-    "options": ["UI dinamik bo'lsa", "Faqat static sahifada", "Faqat CSS uchun", "Faqat build paytida"],
-    "answer": "A"
-  },
-  {
-    "id": 9,
-    "question": "Vite nima?",
-    "options": ["Frontend build tool", "Test framework", "DB server", "Browser plugin"],
-    "answer": "A"
-  },
-  {
-    "id": 10,
-    "question": "npm nima?",
-    "options": ["Paket menejeri", "CSS preprocessor", "Image editor", "CLI linter"],
-    "answer": "A"
-  },
-  {
-    "id": 11,
-    "question": "HTTP GET nima qiladi?",
-    "options": ["Resursni olish", "Resursni o'chirish", "Resursni yaratish", "Resursni yangilash"],
-    "answer": "A"
-  },
-  {
-    "id": 12,
-    "question": "CSS flex nima?",
-    "options": ["Layout tizimi", "Font formati", "Rang modeli", "JS kutubxonasi"],
-    "answer": "A"
-  },
-  {
-    "id": 13,
-    "question": "Array.map nima qiladi?",
-    "options": ["Har bir elementdan yangi array yaratadi", "Arrayni tozalaydi", "Arrayni sort qiladi", "Arrayni o'chiradi"],
-    "answer": "A"
-  },
-  {
-    "id": 14,
-    "question": "LocalStorage qayerda saqlanadi?",
-    "options": ["Brauzerda", "Serverda", "RAMda", "CDNda"],
-    "answer": "A"
-  },
-  {
-    "id": 15,
-    "question": "Git nima?",
-    "options": ["Versiya nazorati tizimi", "UI framework", "DB engine", "Test runner"],
-    "answer": "A"
-  },
-  {
-    "id": 16,
-    "question": "API nima?",
-    "options": ["Dasturlar orasidagi interfeys", "Rasm formati", "OS qismi", "Font turi"],
-    "answer": "A"
-  },
-  {
-    "id": 17,
-    "question": "Promise nima?",
-    "options": ["Asinxron natijani ifodalaydi", "CSS qoidasi", "HTML tegi", "DB indeks"],
-    "answer": "A"
-  },
-  {
-    "id": 18,
-    "question": "async/await nimaga kerak?",
-    "options": ["Asinxron kodni soddalashtirish", "CSS yozish", "HTML generatsiya", "DOM tozalash"],
-    "answer": "A"
-  },
-  {
-    "id": 19,
-    "question": "DOM nima?",
-    "options": ["HTML daraxt modeli", "JS paket", "CSS framework", "DB schema"],
-    "answer": "A"
-  },
-  {
-    "id": 20,
-    "question": "CORS nima?",
-    "options": ["Brauzer xavfsizlik qoidasi", "CSS xususiyati", "DB protokoli", "Git buyrug'i"],
-    "answer": "A"
-  },
-  {
-    "id": 21,
-    "question": "Linting nima?",
-    "options": ["Kod sifatini tekshirish", "Kodni build qilish", "Testni ishga tushirish", "Deploy qilish"],
-    "answer": "A"
-  },
-  {
-    "id": 22,
-    "question": "BrowserRouter qayerda ishlatiladi?",
-    "options": ["React Router konfiguratsiyasida", "CSS faylida", "DB ulanishida", "Serverda"],
-    "answer": "A"
-  },
-  {
-    "id": 23,
-    "question": "useEffect qachon ishlaydi?",
-    "options": ["Renderdan keyin", "Renderdan oldin", "Build vaqtida", "Lint paytida"],
-    "answer": "A"
-  },
-  {
-    "id": 24,
-    "question": "Event handler nima?",
-    "options": ["Hodisaga javob beruvchi funksiya", "CSS sinfi", "HTML atributi", "DB query"],
-    "answer": "A"
-  },
-  {
-    "id": 25,
-    "question": "HTTP status 404 nimani bildiradi?",
-    "options": ["Topilmadi", "Muvaffaqiyatli", "Kirish taqiqlangan", "Server xatosi"],
-    "answer": "A"
-  },
-  {
-    "id": 26,
-    "question": "JSON nima?",
-    "options": ["Ma'lumot almashish formati", "CSS framework", "OS xizmati", "API endpoint"],
-    "answer": "A"
-  },
-  {
-    "id": 27,
-    "question": "Array.filter nima qiladi?",
-    "options": ["Shartga mos elementlarni qaytaradi", "Arrayni kengaytiradi", "Arrayni o'zgartirmaydi", "Arrayni sort qiladi"],
-    "answer": "A"
-  },
-  {
-    "id": 28,
-    "question": "import/export nima uchun kerak?",
-    "options": ["Modullarni ulash", "CSS yozish", "HTML render", "DB backup"],
-    "answer": "A"
-  },
-  {
-    "id": 29,
-    "question": "Responsive dizayn nima?",
-    "options": ["Turli ekranlarga moslashish", "Faol animatsiya", "CSS reset", "Server optimizatsiya"],
-    "answer": "A"
-  },
-  {
-    "id": 30,
-    "question": "Accessibility (a11y) nima?",
-    "options": ["Hamma uchun foydalanish qulayligi", "Tezlik optimizatsiya", "Kod minifikatsiya", "API cache"],
-    "answer": "A"
-  }
-]
+{
+  "timeLimitSeconds": 1800,
+  "questions": [
+    {
+      "id": 1,
+      "question": "React nima?",
+      "options": [
+        "UI kutubxonasi",
+        "Ma'lumotlar bazasi",
+        "Operatsion tizim",
+        "Brauzer"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 2,
+      "question": "Tailwind CSS nima?",
+      "options": [
+        "Utility-first CSS framework",
+        "JavaScript runtime",
+        "Grafik editor",
+        "Server"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 3,
+      "question": "useState nima uchun ishlatiladi?",
+      "options": [
+        "Holatni saqlash",
+        "Marshrutlash",
+        "API chaqirish",
+        "Formani tekshirish"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 4,
+      "question": "React Router vazifasi?",
+      "options": [
+        "Sahifalar orasida navigatsiya",
+        "Rasmlarni siqish",
+        "CSS yozish",
+        "Build qilish"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 5,
+      "question": "JSX nima?",
+      "options": [
+        "JavaScript sintaksisi ichida HTML",
+        "CSS file",
+        "JSON turi",
+        "CLI tool"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 6,
+      "question": "Component nima?",
+      "options": [
+        "Qayta ishlatiladigan UI bo'lagi",
+        "DB jadvali",
+        "Server funksiyasi",
+        "CSS class"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 7,
+      "question": "Props nima?",
+      "options": [
+        "Komponentga uzatiladigan qiymatlar",
+        "Global state",
+        "Browser cache",
+        "API endpoint"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 8,
+      "question": "State qachon ishlatiladi?",
+      "options": [
+        "UI dinamik bo'lsa",
+        "Faqat static sahifada",
+        "Faqat CSS uchun",
+        "Faqat build paytida"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 9,
+      "question": "Vite nima?",
+      "options": [
+        "Frontend build tool",
+        "Test framework",
+        "DB server",
+        "Browser plugin"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 10,
+      "question": "npm nima?",
+      "options": [
+        "Paket menejeri",
+        "CSS preprocessor",
+        "Image editor",
+        "CLI linter"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 11,
+      "question": "HTTP GET nima qiladi?",
+      "options": [
+        "Resursni olish",
+        "Resursni o'chirish",
+        "Resursni yaratish",
+        "Resursni yangilash"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 12,
+      "question": "CSS flex nima?",
+      "options": [
+        "Layout tizimi",
+        "Font formati",
+        "Rang modeli",
+        "JS kutubxonasi"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 13,
+      "question": "Array.map nima qiladi?",
+      "options": [
+        "Har bir elementdan yangi array yaratadi",
+        "Arrayni tozalaydi",
+        "Arrayni sort qiladi",
+        "Arrayni o'chiradi"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 14,
+      "question": "LocalStorage qayerda saqlanadi?",
+      "options": [
+        "Brauzerda",
+        "Serverda",
+        "RAMda",
+        "CDNda"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 15,
+      "question": "Git nima?",
+      "options": [
+        "Versiya nazorati tizimi",
+        "UI framework",
+        "DB engine",
+        "Test runner"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 16,
+      "question": "API nima?",
+      "options": [
+        "Dasturlar orasidagi interfeys",
+        "Rasm formati",
+        "OS qismi",
+        "Font turi"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 17,
+      "question": "Promise nima?",
+      "options": [
+        "Asinxron natijani ifodalaydi",
+        "CSS qoidasi",
+        "HTML tegi",
+        "DB indeks"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 18,
+      "question": "async/await nimaga kerak?",
+      "options": [
+        "Asinxron kodni soddalashtirish",
+        "CSS yozish",
+        "HTML generatsiya",
+        "DOM tozalash"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 19,
+      "question": "DOM nima?",
+      "options": [
+        "HTML daraxt modeli",
+        "JS paket",
+        "CSS framework",
+        "DB schema"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 20,
+      "question": "CORS nima?",
+      "options": [
+        "Brauzer xavfsizlik qoidasi",
+        "CSS xususiyati",
+        "DB protokoli",
+        "Git buyrug'i"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 21,
+      "question": "Linting nima?",
+      "options": [
+        "Kod sifatini tekshirish",
+        "Kodni build qilish",
+        "Testni ishga tushirish",
+        "Deploy qilish"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 22,
+      "question": "BrowserRouter qayerda ishlatiladi?",
+      "options": [
+        "React Router konfiguratsiyasida",
+        "CSS faylida",
+        "DB ulanishida",
+        "Serverda"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 23,
+      "question": "useEffect qachon ishlaydi?",
+      "options": [
+        "Renderdan keyin",
+        "Renderdan oldin",
+        "Build vaqtida",
+        "Lint paytida"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 24,
+      "question": "Event handler nima?",
+      "options": [
+        "Hodisaga javob beruvchi funksiya",
+        "CSS sinfi",
+        "HTML atributi",
+        "DB query"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 25,
+      "question": "HTTP status 404 nimani bildiradi?",
+      "options": [
+        "Topilmadi",
+        "Muvaffaqiyatli",
+        "Kirish taqiqlangan",
+        "Server xatosi"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 26,
+      "question": "JSON nima?",
+      "options": [
+        "Ma'lumot almashish formati",
+        "CSS framework",
+        "OS xizmati",
+        "API endpoint"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 27,
+      "question": "Array.filter nima qiladi?",
+      "options": [
+        "Shartga mos elementlarni qaytaradi",
+        "Arrayni kengaytiradi",
+        "Arrayni o'zgartirmaydi",
+        "Arrayni sort qiladi"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 28,
+      "question": "import/export nima uchun kerak?",
+      "options": [
+        "Modullarni ulash",
+        "CSS yozish",
+        "HTML render",
+        "DB backup"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 29,
+      "question": "Responsive dizayn nima?",
+      "options": [
+        "Turli ekranlarga moslashish",
+        "Faol animatsiya",
+        "CSS reset",
+        "Server optimizatsiya"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 30,
+      "question": "Accessibility (a11y) nima?",
+      "options": [
+        "Hamma uchun foydalanish qulayligi",
+        "Tezlik optimizatsiya",
+        "Kod minifikatsiya",
+        "API cache"
+      ],
+      "answer": "A"
+    }
+  ]
+}

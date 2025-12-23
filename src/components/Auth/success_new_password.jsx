@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 function SuccessMessage() {
   return (
     <section className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-[340px] rounded-[16px] bg-white p-6 text-left shadow-sm">
+      <div className="w-85 rounded-3xl bg-white p-6 text-left shadow-sm">
         <h1 className="text-[24px] font-[650] text-[#1D1D1E]">
           Password updated
         </h1>
