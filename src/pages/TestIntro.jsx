@@ -4,15 +4,21 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STARTED_KEY = "test_started";
+const DONE_KEY = "test_done";
 
 function TestIntro() {
   const navigate = useNavigate();
   const started = localStorage.getItem(STARTED_KEY) === "true";
+  const done = localStorage.getItem(DONE_KEY) === "true";
   const userName = useMemo(() => {
     const storedName = localStorage.getItem("user_name") || "";
     const trimmed = storedName.trim();
     return trimmed || "Foydalanuvchi";
   }, []);
+
+  if (done) {
+    return <Navigate to="/done" replace />;
+  }
 
   if (started) {
     return <Navigate to="/test" replace />;
@@ -24,8 +30,8 @@ function TestIntro() {
   };
 
   return (
-    <div className="h-full w-full px-4">
-      <div className="mx-auto flex h-full w-full max-w-lg flex-col items-center justify-center text-center">
+    <div className="mx-auto mt-[40%] sm:mt-0 flex w-full max-w-lg flex-col items-center justify-between text-center px-4">
+      <div>
         <div className="flex flex-col items-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -49,6 +55,8 @@ function TestIntro() {
           eng mos javobni tanlang. Testni qayta topshirish imkoni mavjud emas.
           Testda vaqt chegarasi mavjud. Omad tilaymiz!
         </p>
+      </div>
+      <div className="w-full pb-6">
         <Button
           onClick={handleStart}
           className="mt-6 h-10 w-full max-w-sm rounded-lg bg-[#E73C50] text-white hover:bg-[#F18A96] cursor-pointer"

@@ -9,9 +9,11 @@ import {
 import Login from "./pages/Login.jsx";
 import Test from "./pages/Test.jsx";
 import TestIntro from "./pages/TestIntro.jsx";
+import TestDone from "./pages/TestDone.jsx";
 
 const TOKEN_KEY = "access_token";
 const STARTED_KEY = "test_started";
+const DONE_KEY = "test_done";
 const LOGO_SRC = "/images/Logo.png";
 
 function RequireAuth({ children }) {
@@ -30,6 +32,24 @@ function RequireAuth({ children }) {
 function RequireStarted({ children }) {
   const started = localStorage.getItem(STARTED_KEY) === "true";
   if (!started) {
+    return <Navigate to="/hi" replace />;
+  }
+
+  return children;
+}
+
+function RequireNotDone({ children }) {
+  const done = localStorage.getItem(DONE_KEY) === "true";
+  if (done) {
+    return <Navigate to="/done" replace />;
+  }
+
+  return children;
+}
+
+function RequireDone({ children }) {
+  const done = localStorage.getItem(DONE_KEY) === "true";
+  if (!done) {
     return <Navigate to="/hi" replace />;
   }
 
@@ -79,14 +99,16 @@ function App() {
             <img src={LOGO_SRC} alt="Mio Beauty" className="w-full" />
           </div>
         </header>
-        <main className="flex-1 min-h-0 flex items-center">
+        <main className="flex-1 min-h-0 flex align-start sm:items-center">
           <Routes>
             <Route path="/" element={<Login />} />
             <Route
               path="/hi"
               element={
                 <RequireAuth>
-                  <TestIntro />
+                  <RequireNotDone>
+                    <TestIntro />
+                  </RequireNotDone>
                 </RequireAuth>
               }
             />
@@ -94,9 +116,21 @@ function App() {
               path="/test"
               element={
                 <RequireAuth>
-                  <RequireStarted>
-                    <Test />
-                  </RequireStarted>
+                  <RequireNotDone>
+                    <RequireStarted>
+                      <Test />
+                    </RequireStarted>
+                  </RequireNotDone>
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/done"
+              element={
+                <RequireAuth>
+                  <RequireDone>
+                    <TestDone />
+                  </RequireDone>
                 </RequireAuth>
               }
             />

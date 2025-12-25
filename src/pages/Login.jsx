@@ -5,6 +5,7 @@ import LoginContent from "./LoginContent.jsx";
 const TOKEN_KEY = "access_token";
 const STARTED_KEY = "test_started";
 const END_TIME_KEY = "test_end_time";
+const DONE_KEY = "test_done";
 const PHONE_PREFIX = "+998";
 const PHONE_DIGITS = 9;
 
@@ -37,7 +38,12 @@ function Login({ onLogin, isAuthed }) {
     const storedToken = localStorage.getItem(TOKEN_KEY);
     const hasAuth = Boolean(storedToken || isAuthed);
     const started = localStorage.getItem(STARTED_KEY) === "true";
+    const done = localStorage.getItem(DONE_KEY) === "true";
 
+    if (hasAuth && done) {
+      navigate("/done", { replace: true });
+      return;
+    }
     if (hasAuth && started) {
       navigate("/test", { replace: true });
       return;
@@ -122,7 +128,8 @@ function Login({ onLogin, isAuthed }) {
       localStorage.setItem(TOKEN_KEY, "demo-access-token");
       localStorage.removeItem(STARTED_KEY);
       localStorage.removeItem(END_TIME_KEY);
-      navigate("/hi", { replace: true });
+      const done = localStorage.getItem(DONE_KEY) === "true";
+      navigate(done ? "/done" : "/hi", { replace: true });
       return;
     }
 

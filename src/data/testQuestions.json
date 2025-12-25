@@ -1,5 +1,6 @@
 {
-  "timeLimitSeconds": 1800,
+  "timeLimitSeconds": 60,
+  "passingScore": 25,
   "questions": [
     {
       "id": 1,
