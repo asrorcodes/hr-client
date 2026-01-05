@@ -1,336 +1,190 @@
 {
-  "timeLimitSeconds": 60,
-  "passingScore": 25,
+  "timeLimitSeconds": 1800,
+  "passingScore": 20,
   "questions": [
     {
       "id": 1,
-      "question": "React nima?",
-      "options": [
-        "UI kutubxonasi",
-        "Ma'lumotlar bazasi",
-        "Operatsion tizim",
-        "Brauzer"
-      ],
-      "answer": "A"
+      "question": "Mijoz bilan suhbat nimadan boshlanishi kerak?",
+      "options": ["Darrov narx aytish", "Salomlashish va tanishish", "Aksiya haqida gapirish"],
+      "answer": "B"
     },
     {
       "id": 2,
-      "question": "Tailwind CSS nima?",
-      "options": [
-        "Utility-first CSS framework",
-        "JavaScript runtime",
-        "Grafik editor",
-        "Server"
-      ],
+      "question": "Nima uchun avval mijozning teri holati aniqlanadi?",
+      "options": ["To‘g‘ri mahsulot tanlash uchun", "Narxni oshirish uchun", "Suhbatni cho‘zish uchun"],
       "answer": "A"
     },
     {
       "id": 3,
-      "question": "useState nima uchun ishlatiladi?",
-      "options": [
-        "Holatni saqlash",
-        "Marshrutlash",
-        "API chaqirish",
-        "Formani tekshirish"
-      ],
-      "answer": "A"
+      "question": "Mijozdan qaysi ma’lumot majburiy olinadi?",
+      "options": ["Pasport ma’lumoti", "Oilaviy holati", "Teri turi va muammosi"],
+      "answer": "C"
     },
     {
       "id": 4,
-      "question": "React Router vazifasi?",
-      "options": [
-        "Sahifalar orasida navigatsiya",
-        "Rasmlarni siqish",
-        "CSS yozish",
-        "Build qilish"
-      ],
-      "answer": "A"
+      "question": "Yog‘li teri uchun noto‘g‘ri tavsiya qaysi?",
+      "options": ["Yengil tekstura", "Og‘ir yog‘li krem", "Chuqur tozalash"],
+      "answer": "B"
     },
     {
       "id": 5,
-      "question": "JSX nima?",
-      "options": [
-        "JavaScript sintaksisi ichida HTML",
-        "CSS file",
-        "JSON turi",
-        "CLI tool"
-      ],
+      "question": "Skript bo‘yicha savollar qachon beriladi?",
+      "options": ["Salomlashgandan keyin", "Oxirida", "To‘lovdan keyin"],
       "answer": "A"
     },
     {
       "id": 6,
-      "question": "Component nima?",
-      "options": [
-        "Qayta ishlatiladigan UI bo'lagi",
-        "DB jadvali",
-        "Server funksiyasi",
-        "CSS class"
-      ],
-      "answer": "A"
+      "question": "Mijoz “o‘ylab ko‘raman” desa to‘g‘ri javob?",
+      "options": ["Mayli xayr", "Narxni oshirish", "Nima sizni o‘ylantiryapti deb so‘rash"],
+      "answer": "C"
     },
     {
       "id": 7,
-      "question": "Props nima?",
-      "options": [
-        "Komponentga uzatiladigan qiymatlar",
-        "Global state",
-        "Browser cache",
-        "API endpoint"
-      ],
+      "question": "“Qimmat” degan e’tirozga to‘g‘ri javob?",
+      "options": ["Sifat va natijani tushuntirish", "Unda olmang", "Bahslashish"],
       "answer": "A"
     },
     {
       "id": 8,
-      "question": "State qachon ishlatiladi?",
-      "options": [
-        "UI dinamik bo'lsa",
-        "Faqat static sahifada",
-        "Faqat CSS uchun",
-        "Faqat build paytida"
-      ],
-      "answer": "A"
+      "question": "CRMda “hisob chiqarildi” bosqichi nimani bildiradi?",
+      "options": ["Buyurtma yopildi", "Mijoz rad etdi", "Mijozga to‘lov summasi berildi"],
+      "answer": "C"
     },
     {
       "id": 9,
-      "question": "Vite nima?",
-      "options": [
-        "Frontend build tool",
-        "Test framework",
-        "DB server",
-        "Browser plugin"
-      ],
+      "question": "Telefon raqami nima uchun olinadi?",
+      "options": ["Kuryer va to‘liq konsultatsiya uchun", "Majburlash uchun", "Reklama yuborish uchun"],
       "answer": "A"
     },
     {
       "id": 10,
-      "question": "npm nima?",
-      "options": [
-        "Paket menejeri",
-        "CSS preprocessor",
-        "Image editor",
-        "CLI linter"
-      ],
-      "answer": "A"
+      "question": "Mijoz ishonchsizlik bildirsa nima qilish kerak?",
+      "options": ["Sukut saqlash", "Kafolat va real misollar keltirish", "Suhbatni yopish"],
+      "answer": "B"
     },
     {
       "id": 11,
-      "question": "HTTP GET nima qiladi?",
-      "options": [
-        "Resursni olish",
-        "Resursni o'chirish",
-        "Resursni yaratish",
-        "Resursni yangilash"
-      ],
-      "answer": "A"
+      "question": "14 yoshli mijoz bilan to‘g‘ri yondashuv?",
+      "options": ["Darrov sotish", "E’tibor bermaslik", "Onasining raqamini so‘rash"],
+      "answer": "C"
     },
     {
       "id": 12,
-      "question": "CSS flex nima?",
-      "options": [
-        "Layout tizimi",
-        "Font formati",
-        "Rang modeli",
-        "JS kutubxonasi"
-      ],
-      "answer": "A"
+      "question": "Bonus va sovg‘alar qachon aytiladi?",
+      "options": ["Kerak emas", "Oxirida rag‘bat sifatida", "Boshida"],
+      "answer": "B"
     },
     {
       "id": 13,
-      "question": "Array.map nima qiladi?",
-      "options": [
-        "Har bir elementdan yangi array yaratadi",
-        "Arrayni tozalaydi",
-        "Arrayni sort qiladi",
-        "Arrayni o'chiradi"
-      ],
-      "answer": "A"
+      "question": "Mijoz yozishmada qolishni xohlasa?",
+      "options": ["Telefonni majburlash", "Yozma konsultatsiyani davom ettirish", "Javob bermaslik"],
+      "answer": "B"
     },
     {
       "id": 14,
-      "question": "LocalStorage qayerda saqlanadi?",
-      "options": [
-        "Brauzerda",
-        "Serverda",
-        "RAMda",
-        "CDNda"
-      ],
+      "question": "Teri muammolarining asosiy sababi nechta?",
+      "options": ["3 ta", "1 ta", "2 ta"],
       "answer": "A"
     },
     {
       "id": 15,
-      "question": "Git nima?",
-      "options": [
-        "Versiya nazorati tizimi",
-        "UI framework",
-        "DB engine",
-        "Test runner"
-      ],
-      "answer": "A"
+      "question": "Shine Skin mahsulotlarining ustunligi?",
+      "options": ["Arzon", "Reklamasi ko‘p", "Tabiiy va natijali"],
+      "answer": "C"
     },
     {
       "id": 16,
-      "question": "API nima?",
-      "options": [
-        "Dasturlar orasidagi interfeys",
-        "Rasm formati",
-        "OS qismi",
-        "Font turi"
-      ],
-      "answer": "A"
+      "question": "Mijozga bosim qilish mumkinmi?",
+      "options": ["Ha", "Yo‘q", "Faqat oxirida"],
+      "answer": "B"
     },
     {
       "id": 17,
-      "question": "Promise nima?",
-      "options": [
-        "Asinxron natijani ifodalaydi",
-        "CSS qoidasi",
-        "HTML tegi",
-        "DB indeks"
-      ],
+      "question": "To‘g‘ri sotuv nimaga asoslanadi?",
+      "options": ["Mijoz muammosiga", "Narxga", "Menejer xohishiga"],
       "answer": "A"
     },
     {
       "id": 18,
-      "question": "async/await nimaga kerak?",
-      "options": [
-        "Asinxron kodni soddalashtirish",
-        "CSS yozish",
-        "HTML generatsiya",
-        "DOM tozalash"
-      ],
-      "answer": "A"
+      "question": "Skriptning asosiy maqsadi?",
+      "options": ["Ko‘p gapirish", "Vaqt o‘tkazish", "Natijaga olib chiqish"],
+      "answer": "C"
     },
     {
       "id": 19,
-      "question": "DOM nima?",
-      "options": [
-        "HTML daraxt modeli",
-        "JS paket",
-        "CSS framework",
-        "DB schema"
-      ],
+      "question": "Mijozga ishonch beruvchi omil?",
+      "options": ["Ochiq tushuntirish va kafolat", "Qattiq gap", "Sukut"],
       "answer": "A"
     },
     {
       "id": 20,
-      "question": "CORS nima?",
-      "options": [
-        "Brauzer xavfsizlik qoidasi",
-        "CSS xususiyati",
-        "DB protokoli",
-        "Git buyrug'i"
-      ],
-      "answer": "A"
+      "question": "To‘lov variantlari qachon aytiladi?",
+      "options": ["Umuman aytilmaydi", "Narxdan keyin", "Salomlashishda"],
+      "answer": "B"
     },
     {
       "id": 21,
-      "question": "Linting nima?",
-      "options": [
-        "Kod sifatini tekshirish",
-        "Kodni build qilish",
-        "Testni ishga tushirish",
-        "Deploy qilish"
-      ],
-      "answer": "A"
+      "question": "Mijoz javob bermay qolsa?",
+      "options": ["Yopiladi", "O‘chiriladi", "Qayta aloqaga chiqiladi"],
+      "answer": "C"
     },
     {
       "id": 22,
-      "question": "BrowserRouter qayerda ishlatiladi?",
-      "options": [
-        "React Router konfiguratsiyasida",
-        "CSS faylida",
-        "DB ulanishida",
-        "Serverda"
-      ],
+      "question": "CRMda muvaffaqiyatli bitim nimani bildiradi?",
+      "options": ["To‘lov bo‘ldi", "Mijoz o‘ylayapti", "Hisob chiqarildi"],
       "answer": "A"
     },
     {
       "id": 23,
-      "question": "useEffect qachon ishlaydi?",
-      "options": [
-        "Renderdan keyin",
-        "Renderdan oldin",
-        "Build vaqtida",
-        "Lint paytida"
-      ],
-      "answer": "A"
+      "question": "Teri turi aniqlanmasa nima bo‘ladi?",
+      "options": ["Farqi yo‘q", "Noto‘g‘ri mahsulot beriladi", "Narx tushadi"],
+      "answer": "B"
     },
     {
       "id": 24,
-      "question": "Event handler nima?",
-      "options": [
-        "Hodisaga javob beruvchi funksiya",
-        "CSS sinfi",
-        "HTML atributi",
-        "DB query"
-      ],
-      "answer": "A"
+      "question": "Menejerning ovozi qanday bo‘lishi kerak?",
+      "options": ["Sovuq", "Juda baland", "Ishonchli va muloyim"],
+      "answer": "C"
     },
     {
       "id": 25,
-      "question": "HTTP status 404 nimani bildiradi?",
-      "options": [
-        "Topilmadi",
-        "Muvaffaqiyatli",
-        "Kirish taqiqlangan",
-        "Server xatosi"
-      ],
+      "question": "Mijoz “ishonmayman” desa?",
+      "options": ["Natijalar va tajriba bilan javob berish", "Bahslashish", "Suhbatni tugatish"],
       "answer": "A"
     },
     {
       "id": 26,
-      "question": "JSON nima?",
+      "question": "Yaxshi konsultatsiya nimaga olib keladi?",
       "options": [
-        "Ma'lumot almashish formati",
-        "CSS framework",
-        "OS xizmati",
-        "API endpoint"
-      ],
-      "answer": "A"
+        "Rad etishga", 
+        "Ishonch va sotuvga", 
+        "Vaqt yo‘qotishga"
+        ],
+      "answer": "B"
     },
     {
       "id": 27,
-      "question": "Array.filter nima qiladi?",
-      "options": [
-        "Shartga mos elementlarni qaytaradi",
-        "Arrayni kengaytiradi",
-        "Arrayni o'zgartirmaydi",
-        "Arrayni sort qiladi"
-      ],
-      "answer": "A"
+      "question": "Aksiya nima uchun kerak?",
+      "options": ["Bezash uchun", "Majburlash uchun", "Qarorni tezlashtirish uchun"],
+      "answer": "C"
     },
     {
       "id": 28,
-      "question": "import/export nima uchun kerak?",
-      "options": [
-        "Modullarni ulash",
-        "CSS yozish",
-        "HTML render",
-        "DB backup"
-      ],
+      "question": "Mijoz “keyin olaman” desa?",
+      "options": ["Sababini aniqlash", "Kutish", "Rad etish"],
       "answer": "A"
     },
     {
       "id": 29,
-      "question": "Responsive dizayn nima?",
-      "options": [
-        "Turli ekranlarga moslashish",
-        "Faol animatsiya",
-        "CSS reset",
-        "Server optimizatsiya"
-      ],
-      "answer": "A"
+      "question": "Professional menejer nimasi bilan farq qiladi?",
+      "options": ["Tez gapiradi", "Tinglaydi va yechim beradi", "Qimmat sotadi"],
+      "answer": "B"
     },
     {
       "id": 30,
-      "question": "Accessibility (a11y) nima?",
-      "options": [
-        "Hamma uchun foydalanish qulayligi",
-        "Tezlik optimizatsiya",
-        "Kod minifikatsiya",
-        "API cache"
-      ],
-      "answer": "A"
+      "question": "Sotuv yakuni qanday bo‘lishi kerak?",
+      "options": ["Sovuq", "Shoshilinch", "Aniq va ishonch bilan"],
+      "answer": "C"
     }
   ]
 }

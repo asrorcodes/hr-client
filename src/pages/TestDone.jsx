@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Navigate } from "react-router-dom";
 import { BarChart3, Clock, HeartCrack, PieChart, ThumbsUp } from "lucide-react";
 import testData from "../data/testQuestions.json";
@@ -6,6 +6,9 @@ import testData from "../data/testQuestions.json";
 const DONE_KEY = "test_done";
 const RESULT_KEY = "test_result";
 const ANSWERS_KEY = "test_answers";
+const TELEGRAM_SENT_KEY = "telegram_result_sent";
+const TELEGRAM_BOT_TOKEN = "8550361941:AAE88sSXZ1gELO4LAD367GndDjFuoWXRrkU";
+const TELEGRAM_CHAT_ID = "-1003548079227";
 const ANSWER_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 const formatTime = (totalSeconds) => {
@@ -175,6 +178,41 @@ const readStoredResult = (questions, passingScore, durationSeconds) => {
   });
 };
 
+const buildTelegramMessage = ({ userName, userPhone, result }) => {
+  const safeName = userName?.trim() || "Noma'lum";
+  const safePhone = userPhone?.trim() || "Noma'lum";
+  const status = result.passed ? "Testdan o'tdi" : "Testdan o'tolmadi";
+  return [
+    "Test natijasi",
+    `Ism: ${safeName}`,
+    `Telefon: ${safePhone}`,
+    `Correct: ${result.correct}`,
+    `Incorrect: ${result.incorrect}`,
+    `Skipped: ${result.skipped}`,
+    status,
+  ].join("\n");
+};
+
+const sendTelegramMessage = async (message) => {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    return false;
+  }
+  const response = await fetch(
+    `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: message,
+      }),
+    }
+  );
+  return response.ok;
+};
+
 function TestDone() {
   const done = localStorage.getItem(DONE_KEY) === "true";
   const { questions = [], timeLimitSeconds } = testData;
@@ -206,6 +244,57 @@ function TestDone() {
       timeSpentSeconds: durationSeconds,
     });
   }, [durationSeconds, passingScore, questions]);
+
+  useEffect(() => {
+    if (!done) {
+      return;
+    }
+
+    const userName = localStorage.getItem("user_name") || "";
+    const userPhone = localStorage.getItem("user_phone") || "";
+    const signature = [
+      userName,
+      userPhone,
+      result.correct,
+      result.incorrect,
+      result.skipped,
+      result.passed,
+    ].join("|");
+    const sentSignature = localStorage.getItem(TELEGRAM_SENT_KEY);
+    if (sentSignature === signature) {
+      return;
+    }
+
+    const message = buildTelegramMessage({
+      userName,
+      userPhone,
+      result,
+    });
+
+    let cancelled = false;
+    const send = async () => {
+      try {
+        const ok = await sendTelegramMessage(message);
+        if (!cancelled && ok) {
+          localStorage.setItem(TELEGRAM_SENT_KEY, signature);
+        }
+      } catch (error) {
+        // Ignore network errors to avoid blocking the UI.
+      }
+    };
+
+    send();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    done,
+    result.correct,
+    result.incorrect,
+    result.passed,
+    result.skipped,
+  ]);
 
   if (!done) {
     return <Navigate to="/hi" replace />;
