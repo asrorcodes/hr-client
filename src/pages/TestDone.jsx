@@ -7,8 +7,9 @@ const DONE_KEY = "test_done";
 const RESULT_KEY = "test_result";
 const ANSWERS_KEY = "test_answers";
 const TELEGRAM_SENT_KEY = "telegram_result_sent";
-const TELEGRAM_BOT_TOKEN = "8550361941:AAE88sSXZ1gELO4LAD367GndDjFuoWXRrkU";
-const TELEGRAM_CHAT_ID = "-1003548079227";
+const TELEGRAM_BOT_TOKEN =
+  import.meta.env.VITE_TELEGRAM_BOT_TOKEN ?? "";
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID ?? "";
 const ANSWER_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 const formatTime = (totalSeconds) => {
