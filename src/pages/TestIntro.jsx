@@ -1,32 +1,47 @@
-import { useMemo } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const STARTED_KEY = "test_started";
-const DONE_KEY = "test_done";
+import { startUserForm } from "@/lib/api";
 
 function TestIntro() {
   const navigate = useNavigate();
-  const started = localStorage.getItem(STARTED_KEY) === "true";
-  const done = localStorage.getItem(DONE_KEY) === "true";
-  const userName = useMemo(() => {
-    const storedName = localStorage.getItem("user_name") || "";
-    const trimmed = storedName.trim();
-    return trimmed || "Foydalanuvchi";
-  }, []);
+  const [isLoading, setIsLoading] = useState(false);
+  const userName = localStorage.getItem("user_name") || "Foydalanuvchi";
 
-  if (done) {
-    return <Navigate to="/done" replace />;
-  }
+  const handleStart = async () => {
+    const userId = localStorage.getItem("user_id");
+    const formId = localStorage.getItem("formId");
 
-  if (started) {
-    return <Navigate to="/test" replace />;
-  }
+    if (!userId || !formId) {
+      alert("Ma'lumotlar topilmadi. Iltimos, qaytadan kiriting.");
+      return;
+    }
 
-  const handleStart = () => {
-    localStorage.setItem(STARTED_KEY, "true");
-    navigate("/test", { replace: true });
+    setIsLoading(true);
+
+    try {
+      const result = await startUserForm(userId, formId);
+
+      if (!result.success) {
+        alert(result.error || "Xatolik yuz berdi");
+        setIsLoading(false);
+        return;
+      }
+
+    
+
+      // Save tests data if needed
+      if (result.data?.tests) {
+        localStorage.setItem("tests", JSON.stringify(result.data.tests));
+      }
+
+      // Navigate to test page
+      navigate("/test", { replace: true });
+    } catch (error) {
+      console.error("Start test error:", error);
+      alert("Xatolik yuz berdi");
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -59,9 +74,10 @@ function TestIntro() {
       <div className="w-full pb-6">
         <Button
           onClick={handleStart}
-          className="mt-6 h-10 w-full max-w-sm rounded-lg bg-[#E73C50] text-white hover:bg-[#F18A96] cursor-pointer"
+          disabled={isLoading}
+          className="mt-6 h-10 w-full max-w-sm rounded-lg bg-[#E73C50] text-white hover:bg-[#F18A96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Testni boshlash
+          {isLoading ? "Yuklanmoqda..." : "Testni boshlash"}
         </Button>
       </div>
     </div>
