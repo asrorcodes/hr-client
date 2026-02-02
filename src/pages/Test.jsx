@@ -45,7 +45,9 @@ function Test() {
     // Get or set start time
     const storedStartTime = localStorage.getItem(TEST_START_TIME_KEY);
     const storedDuration = localStorage.getItem(TEST_DURATION_KEY);
-    const duration = storedDuration ? parseInt(storedDuration, 10) : 1800; // Default 30 minutes
+    // Backend dan totalTimeSeconds (soniyada) TestIntro da saqlanadi; yo'q bo'lsa default 30 minut
+    const duration = storedDuration ? parseInt(storedDuration, 10) : 1800;
+    const validDuration = Number.isFinite(duration) && duration > 0 ? duration : 1800;
     
     let startTime;
     if (storedStartTime) {
@@ -53,16 +55,16 @@ function Test() {
     } else {
       startTime = Date.now();
       localStorage.setItem(TEST_START_TIME_KEY, String(startTime));
-      localStorage.setItem(TEST_DURATION_KEY, String(duration));
+      localStorage.setItem(TEST_DURATION_KEY, String(validDuration));
     }
     
     startTimeRef.current = startTime;
 
-    // Calculate initial remaining time
+    // Calculate initial remaining time (duration backend dan - totalTimeSeconds, soniyada)
     const updateRemainingTime = () => {
       const now = Date.now();
       const elapsedSeconds = Math.floor((now - startTime) / 1000);
-      const remaining = Math.max(0, duration - elapsedSeconds);
+      const remaining = Math.max(0, validDuration - elapsedSeconds);
       setRemainingSeconds(remaining);
       
       return remaining;
@@ -210,12 +212,29 @@ function Test() {
     requestAnimationFrame(() => setSkipConfirmOpen(true));
   };
 
-  const handleSkipConfirm = () => {
+  const handleSkipConfirm = async () => {
+    const userFormId = localStorage.getItem("userFormId");
+    const currentTestForSkip = tests[currentIndex];
+
+    if (userFormId && currentTestForSkip?.testId) {
+      setIsSubmitting(true);
+      await submitAnswer(
+        currentTestForSkip.testId,
+        userFormId,
+        null, // userAnswer = null (o'tkazib yuborish)
+        1
+      );
+      setIsSubmitting(false);
+    }
+
     setSkipConfirmOpen(false);
     setTimeout(() => setSkipConfirmVisible(false), 180);
     setSelectedIndex(null);
+
     if (currentIndex < tests.length - 1) {
       setCurrentIndex((prev) => prev + 1);
+    } else {
+      await handleFinish();
     }
   };
 
@@ -286,7 +305,19 @@ function Test() {
           )}
 
           <div className="mt-6">
-            <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-end gap-1 bg-white px-4 pb-4 pt-3 sm:static sm:inset-auto sm:bottom-auto sm:z-auto sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
+            <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-1 bg-white px-4 pb-4 pt-3 sm:static sm:inset-auto sm:bottom-auto sm:z-auto sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:justify-end">
+              <Button
+                type="button"
+                onClick={handleSkipRequest}
+                disabled={selectedIndex !== null}
+                className={`h-8 rounded-lg text-sm px-4 shadow-none ${
+                  selectedIndex !== null
+                    ? "bg-[#F1F1F4] text-[#B3B3BA] cursor-not-allowed"
+                    : "bg-[#FBE9EC] text-[#E73C50] hover:bg-[#FBE9EC] focus:bg-[#F5B1B9] cursor-pointer"
+                }`}
+              >
+                O'tkazib yuborish
+              </Button>
               <Button
                 type="button"
                 onClick={handleNext}

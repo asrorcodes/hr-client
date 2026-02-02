@@ -28,9 +28,20 @@ function TestIntro() {
         return;
       }
 
-    
+      // Save userFormId from response (Test.jsx da submitAnswer va finishTest uchun kerak)
+      if (result.data?.userFormId) {
+        localStorage.setItem("userFormId", result.data.userFormId);
+      }
 
-      // Save tests data if needed
+      // Backend dan test vaqti (soniyada); timer uchun saqlanadi
+      if (result.data?.totalTimeSeconds != null) {
+        const seconds = Number(result.data.totalTimeSeconds);
+        if (!Number.isNaN(seconds) && seconds > 0) {
+          localStorage.setItem("test_duration_seconds", String(Math.floor(seconds)));
+        }
+      }
+
+      // Save tests data
       if (result.data?.tests) {
         localStorage.setItem("tests", JSON.stringify(result.data.tests));
       }

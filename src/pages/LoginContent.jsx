@@ -64,12 +64,13 @@ function LoginContent() {
 
 
 
-    // Get forms and save formId
+    // Login dan so'ng getForms chaqiriladi, response'dagi birinchi formaning id si formId ga saqlanadi
     const formsResult = await getForms();
     if (formsResult.success && formsResult.data && formsResult.data.length > 0) {
-      const firstFormId = formsResult.data[0].id;
-      if (firstFormId) {
-        localStorage.setItem("formId", firstFormId);
+      const firstForm = formsResult.data[0];
+      const formId = firstForm?.id != null ? String(firstForm.id) : "";
+      if (formId) {
+        localStorage.setItem("formId", formId);
       }
     }
 
